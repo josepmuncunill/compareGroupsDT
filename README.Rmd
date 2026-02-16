@@ -42,7 +42,7 @@ You can install the development version of compareGroupsDT like so:
 ``` r
 
 # install.packages("remotes")
-remotes::install_github("josepmf/compareGroupsDT")
+remotes::install_github("josepmuncunill/compareGroupsDT")
 
 ```
 
