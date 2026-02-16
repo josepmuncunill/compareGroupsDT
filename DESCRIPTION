@@ -14,3 +14,5 @@ Imports:
     DT,
     readxl,
     tidyr
+URL: https://github.com/josepmuncunill/compareGroupsDT
+BugReports: https://github.com/josepmuncunill/compareGroupsDT/issues
