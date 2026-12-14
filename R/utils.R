@@ -2,6 +2,4 @@
 #' @importFrom dplyr %>%
 NULL
 
-utils::globalVariables(c(
-  ".data", "group", "es_pare", "...1"
-))
+utils::globalVariables(".data")

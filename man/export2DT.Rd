@@ -2,16 +2,54 @@
 % Please edit documentation in R/export2DT.R
 \name{export2DT}
 \alias{export2DT}
-\title{Títol de la funció}
+\title{Interactive DT table from a compareGroups descriptive table}
 \usage{
-export2DT(res_tab)
+export2DT(
+  res_tab,
+  avail = TRUE,
+  p_cutoff = 0.05,
+  colors = c("#f2f2f2", "#ffffff"),
+  page_length = -1
+)
 }
 \arguments{
-\item{res_tab}{objecte compareGroups}
+\item{res_tab}{An object of class \code{createTable}, as returned by
+\code{\link[compareGroups:createTable]{compareGroups::createTable()}}. Stratified tables built with
+\code{strataTable()} or \code{cbind()} are not supported.}
+
+\item{avail}{Logical. Append the availability columns (\code{res_tab$avail})?
+Default \code{TRUE}.}
+
+\item{p_cutoff}{Numeric. P-values below this threshold are highlighted.
+Default \code{0.05}.}
+
+\item{colors}{Character vector of length 2 with the alternating background
+colours of the variable blocks.}
+
+\item{page_length}{Number of rows per page. \code{-1} (default) shows all rows.}
 }
 \value{
-un htmlwidget DT
+An \code{htmlwidget} of class \code{datatables}.
 }
 \description{
-Explica què fa la funció.
+Converts the output of \code{\link[compareGroups:createTable]{compareGroups::createTable()}} into an interactive
+\code{\link[DT:datatable]{DT::datatable()}} ready for HTML reports (R Markdown / Quarto). Each
+variable is shown as a block with alternating background colour, the
+levels of categorical variables are indented under their parent row,
+p-values below \code{p_cutoff} are highlighted and, optionally, the
+availability table (number of non-missing values per group and method)
+is appended. The table can be copied or downloaded as CSV, Excel or PDF.
+
+The function reads the \code{descr} and \code{avail} components of the
+\code{createTable} object directly: no temporary files are written.
+}
+\examples{
+library(compareGroups)
+data(regicor)
+res <- createTable(compareGroups(year ~ age + sex + smoker + sbp, data = regicor),
+                   show.all = TRUE)
+export2DT(res)
+
+# Without the availability columns and with a stricter threshold
+export2DT(res, avail = FALSE, p_cutoff = 0.01)
 }
